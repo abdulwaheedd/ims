@@ -1,0 +1,37 @@
+# Ignore appsettings files
+appsettings.json
+appsettings.*.json
+
+# ASP.NET Core build artifacts
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio files
+.vs/
+
+# NuGet packages
+*.nupkg
+packages/
+*.snupkg
+
+# Logs
+*.log
+
+# Publish output
+/publish/
+/wwwroot/dist/
+/wwwroot/lib/
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# OS files
+.DS_Store
+Thumbs.db

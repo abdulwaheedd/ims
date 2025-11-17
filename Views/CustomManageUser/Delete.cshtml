@@ -1,0 +1,60 @@
+﻿@model UserViewModel
+<style>
+	.bgcolor{background-color:#900;color:white}
+</style>
+@section contentHeader{
+<div class="col-sm-6">
+	<h1>Delete User</h1>
+</div>
+<div class="col-sm-6">
+	<ol class="breadcrumb float-sm-right">
+		<li class="breadcrumb-item"><a href="/CustomManageUser">User</a></li>
+		<li class="breadcrumb-item active">Delete User</li>
+	</ol>
+</div>
+}
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" asp-action="Delete" asp-controller="CustomManageUser">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-floating">
+                <label asp-for="FirstName"></label>
+                <input asp-for="FirstName" class="form-control-plaintext" readonly />
+                <input asp-for="UserId" type="hidden" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="form-floating">
+                <label asp-for="LastName"></label>
+                <input asp-for="LastName" class="form-control-plaintext" readonly />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="form-floating">
+                <label asp-for="Username"></label>
+                <input asp-for="Username" class="form-control-plaintext" readonly />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+            <div class="form-floating">
+                <label asp-for="UserRole"></label>
+                <select asp-for="UserRole" class="form-control-plaintext" readonly aria-required="true" >
+                    <option>Admin</option>
+                    <option>Viewer</option>
+                    <option>Operator</option>
+                </select>
+                <span asp-validation-for="UserRole" class="text-danger"></span>
+            </div>
+            <div class="form-floating">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control-plaintext" readonly autocomplete="username" aria-required="true" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <br />
+            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-danger">Delete</button>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{
+	await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
+
+}

@@ -1,0 +1,134 @@
+﻿@model IMS.Models.Product
+
+@{
+    ViewData["Title"] = "Create";
+}
+@section contentHeader{
+<div class="col-sm-6">
+	<h1>Edit Item Information</h1>
+</div>
+<div class="col-sm-6">
+	<ol class="breadcrumb float-sm-right">
+		<li class="breadcrumb-item"><a href="/Product">Fixed Asset</a></li>
+		<li class="breadcrumb-item active">Edit Item</li>
+	</ol>
+</div>
+}
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row">
+               <div class="col-md-3">
+                   <div class="form-group">
+				        <label asp-for="VoucherNo" class="control-label"></label>
+				        <input asp-for="VoucherNo" class="form-control" />
+				        <span asp-validation-for="VoucherNo" class="text-danger"></span>
+			       </div>
+               </div>
+               <div class="col-md-3">
+                   <div class="form-group">
+				        <label asp-for="Project" class="control-label"></label>
+				        <input asp-for="Project" class="form-control" />
+				        <span asp-validation-for="Project" class="text-danger"></span>
+			       </div>
+               </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="GroupName" class="control-label"></label>
+                        <input asp-for="GroupName" class="form-control" />
+                        <span asp-validation-for="GroupName" class="text-danger"></span>
+                    </div>
+                </div>
+               <div class="col-md-3">
+                   <div class="form-group">
+                        <label asp-for="ProductName" class="control-label"></label>
+                        <input asp-for="ProductName" class="form-control" />
+                        <span asp-validation-for="ProductName" class="text-danger"></span>
+			       </div>
+               </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="Quantity" class="control-label"></label>
+                        <input asp-for="Quantity" class="form-control" />
+                        <span asp-validation-for="Quantity" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="TypeModel" class="control-label"></label>
+                        <input asp-for="TypeModel" class="form-control" />
+                        <span asp-validation-for="TypeModel" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                   <div class="form-group">
+				        <label asp-for="SNO" class="control-label"></label>
+				        <input asp-for="SNO" class="form-control" />
+				        <span asp-validation-for="SNO" class="text-danger"></span>
+			       </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="DSNO" class="control-label"></label>
+                        <input asp-for="DSNO" class="form-control" />
+                        <span asp-validation-for="DSNO" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="ICost" class="control-label"></label>
+                        <input asp-for="ICost" class="form-control" />
+                        <span asp-validation-for="ICost" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="Currency" class="control-label"></label>
+                        <select asp-for="Currency" class="form-control" >
+                            <option value="">Select Any Currency</option>
+                            <option value="AFN">AFN</option>
+                            <option value="USD">USD</option>
+                            <option value="Euro">Euro</option>
+                        </select>
+                        <span asp-validation-for="Currency" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="ReceiptDate" class="control-label"></label>
+                        <input asp-for="ReceiptDate" class="form-control" />
+                        <span asp-validation-for="ReceiptDate" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="UserName" class="control-label"></label>
+                        <input asp-for="UserName" class="form-control" />
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="Location" class="control-label"></label>
+                        <input asp-for="Location" class="form-control" />
+                        <span asp-validation-for="Location" class="text-danger"></span>
+                    </div>
+                </div>
+               <div class="col-md-9">
+                   <div class="form-group">
+				        <label asp-for="Remarks" class="control-label"></label>
+				        <input asp-for="Remarks" class="form-control" />
+				        <span asp-validation-for="Remarks" class="text-danger"></span>
+			       </div>
+               </div>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Update" class="btn btn-primary form-control" />
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

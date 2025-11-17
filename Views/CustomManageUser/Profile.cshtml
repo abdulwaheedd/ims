@@ -1,0 +1,66 @@
+﻿@model UserViewModel
+<style>
+	.bgcolor{background-color:#900;color:white}
+</style>
+@section contentHeader{
+<div class="col-sm-6">
+	<h1>Edit User</h1>
+</div>
+<div class="col-sm-6">
+	<ol class="breadcrumb float-sm-right">
+		<li class="breadcrumb-item"><a href="/Index">Home</a></li>
+		<li class="breadcrumb-item active">Edit Profile</li>
+	</ol>
+</div>
+}
+<div class="row">
+    <div class="col-md-12">
+        @if(TempData["ErrorMessage"] !=null){
+            if(TempData["ErrorMessage"].Equals("User Profile has been updated")){
+                <h3 class="text-success">@TempData["ErrorMessage"]</h3>
+            }else{
+                <h3 class="text-danger">@TempData["ErrorMessage"]</h3>
+            }
+        }
+        <form method="post" asp-action="Profile" asp-controller="CustomManageUser" enctype="multipart/form-data">
+            <h2>Update User Profile.</h2>
+            <hr />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-floating">
+                <label asp-for="FirstName"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <input asp-for="UserId" type="hidden" class="form-control" />
+                <input asp-for="PhotoPath" type="hidden" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="form-floating">
+                <label asp-for="LastName"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="form-floating">
+                <label asp-for="ProfilePic"></label>
+                <input asp-for="ProfilePic" class="form-control" />
+                <span asp-validation-for="ProfilePic" class="text-danger"></span>
+            </div>
+           <div class="form-floating">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" class="form-control" autocomplete="new-password" aria-required="true" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-floating">
+                <label asp-for="ConfirmPassword"></label>
+                <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+            <br />
+            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Update</button>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{
+	await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
+
+}

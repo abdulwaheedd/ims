@@ -1,0 +1,140 @@
+﻿@model IEnumerable<IMS.Models.Product>
+@{
+    ViewData["Title"] = "Index";
+}
+@section contentHeader{
+<div class="col-sm-5">
+	<h1>Fixed Asset Information</h1>
+</div>
+<div class="col-sm-7">
+    <a asp-controller="Product" asp-action="Create" class="btn btn-sm btn-success"><i class="fa fa-plus"></i> Create New Item</a>
+    @* <a asp-controller="Employee" asp-action="EmpReport" class="btn btn-sm btn-info"><i class="fa fa-file"></i> Employee Report</a> *@
+	<ol class="breadcrumb float-sm-right">
+		<li class="breadcrumb-item"><a href="/index">Home</a></li>
+		<li class="breadcrumb-item active">Fixed Asset</li>
+	</ol>
+</div>
+}
+<table class="table table-striped text-center" id="emp">
+    <thead>
+        <tr>
+           <th>
+                @Html.DisplayNameFor(model => model.Id)
+           </th>
+           <th>
+                @Html.DisplayNameFor(model => model.VoucherNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Project)
+           </th>
+            <th>
+                @Html.DisplayNameFor(model => model.GroupName)
+            </th> 
+            <th>
+                @Html.DisplayNameFor(model => model.ProductName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Quantity)
+            </th>
+            <th>
+                    @Html.DisplayNameFor(model => model.TypeModel)
+            </th>
+            <th>
+                    @Html.DisplayNameFor(model => model.SNO)
+            </th>
+            <th>
+                    @Html.DisplayNameFor(model => model.DSNO)
+            </th>
+            <th>
+                    @Html.DisplayNameFor(model => model.ICost)
+            </th>
+            <th>
+                    @Html.DisplayNameFor(model => model.Currency)
+            </th>
+            <th>
+                    @Html.DisplayNameFor(model => model.ReceiptDate)
+            </th>
+            <th>
+                    @Html.DisplayNameFor(model => model.UserName)
+            </th>
+            <th>
+                    @Html.DisplayNameFor(model => model.Location)
+            </th>
+            <th>
+                    @Html.DisplayNameFor(model => model.Remarks)
+            </th>
+            <th>Action</th> 
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VoucherNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Project)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GroupName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Quantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TypeModel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SNO)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DSNO)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ICost)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Currency)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ReceiptDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Location)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remarks)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+					<i class="fas fa-edit"></i>
+				</a>
+				<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+					<i class="fas fa-trash"></i>
+				</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@section Scripts {
+    <link rel="stylesheet" href="../../css/DataTable.css" />
+    <script src="../../js/DataTable.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#emp').dataTable({
+                "lengthMenu": [[100, 150, 200, -1], [100, 150, 200, "All"]],
+                "ordering": false
+            });
+        });
+    </script>
+}

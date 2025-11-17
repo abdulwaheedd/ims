@@ -1,0 +1,274 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using IMS.Data
+@inject SignInManager<PMSUser> SignInManager
+@inject UserManager<PMSUser> UserManager
+@{
+	PMSUser user = new PMSUser();
+}
+@if (SignInManager.IsSignedIn(User))
+{
+    user = await UserManager.GetUserAsync(User);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>DAARTT | Inventory Management System</title>
+
+	<!-- Google Font: Source Sans Pro -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="../../plugins/fontawesome-free/css/all.min.css">
+	<!-- Theme style -->
+	<link rel="stylesheet" href="../../dist/css/adminlte.min.css">
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body class="hold-transition sidebar-mini">
+	<!-- Site wrapper -->
+	<div class="wrapper">
+		<!-- Navbar -->
+		<nav class="main-header navbar navbar-expand dark-mode">
+			<!-- Left navbar links -->
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+				</li>
+
+			</ul>
+			<!-- Right navbar links -->
+			<ul class="navbar-nav ml-auto">
+				<!-- Navbar Search -->
+				<li class="nav-item">
+					<a class="nav-link" data-widget="navbar-search" href="#" role="button">
+						<i class="fas fa-search"></i>
+					</a>
+					<div class="navbar-search-block">
+						<form class="form-inline">
+							<div class="input-group input-group-sm">
+								<input class="form-control form-control-navbar" type="search" placeholder="Search" aria-label="Search">
+								<div class="input-group-append">
+									<button class="btn btn-navbar" type="submit">
+										<i class="fas fa-search"></i>
+									</button>
+									<button class="btn btn-navbar" type="button" data-widget="navbar-search">
+										<i class="fas fa-times"></i>
+									</button>
+								</div>
+							</div>
+						</form>
+					</div>
+				</li>
+
+				<li class="nav-item">
+					<a class="nav-link" data-widget="fullscreen" href="#" role="button">
+						<i class="fas fa-expand-arrows-alt"></i>
+					</a>
+				</li>
+			</ul>
+		</nav>
+		<!-- /.navbar -->
+		<!-- Main Sidebar Container -->
+		<aside class="main-sidebar sidebar-dark-primary elevation-4">
+			<!-- Brand Logo -->
+			<a href="/index" class="brand-link">
+				<img src="../../dist/img/logo.png" alt="" class="brand-image elevation-3" style="opacity: .8">
+				<span class="brand-text font-weight-light"><strong>IMIS</strong></span>
+			</a>
+
+			<!-- Sidebar -->
+			<div class="sidebar">
+				<!-- Sidebar user (optional) -->
+				<div class="user-panel mt-3 pb-3 mb-3 d-flex">
+					<partial name="_LoginPartial" />
+				</div>
+
+
+				<!-- Sidebar Menu -->
+				<nav class="mt-2">
+					<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+						<!-- Add icons to the links using the .nav-icon class
+							 with font-awesome or any other icon font library -->
+						<li class="nav-item">
+							<a asp-controller="Product" asp-action="Index" class="nav-link">
+								<i class="nav-icon fas fa-book"></i>
+								<p>
+									Fixed Asset
+								</p>
+							</a>
+						</li>
+						@*
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="nav-icon far fa-calendar-alt"></i>
+								<p>
+									Leave Management
+									<i class="right fas fa-angle-left"></i>
+								</p>
+							</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item">
+									<a asp-controller="SLeave" asp-action="Index" class="nav-link">
+										<i class="fas fa-user-md nav-icon"></i>
+										<p>Sick Leave</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a asp-controller="PLeave" asp-action="Index" class="nav-link">
+										<i class="fas fa-vote-yea nav-icon"></i>
+										<p>Personal Leave</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a asp-controller="ALeave" asp-action="Index" class="nav-link">
+										<i class="fas fa-coffee nav-icon"></i>
+										<p>Annual Leave</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a asp-controller="ELeave" asp-action="Index" class="nav-link">
+										<i class="fas fa-first-aid nav-icon"></i>
+										<p>Emergency Leave</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a asp-controller="CTOLeave" asp-action="Index" class="nav-link">
+										<i class="fas fa-user-tie nav-icon"></i>
+										<p>CTO Leave</p>
+									</a>
+								</li>
+								<li class="nav-item">
+										<a href="#" class="nav-link">
+											<i class="nav-icon fas fa-hotel"></i>
+												<p>
+													Leave Report
+													<i class="right fas fa-angle-left"></i>
+												</p>
+											</a>
+										<ul class="nav nav-treeview">
+											<li class="nav-item">
+												<a asp-controller="SLeave" asp-action="SickLeaveReport" class="nav-link">
+													<i class="fas fa-user-md nav-icon"></i>
+														<p>Sick Leave</p>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a asp-controller="PLeave" asp-action="PersonalLeaveReport" class="nav-link">
+														<i class="fas fa-vote-yea nav-icon"></i>
+														<p>Personal Leave</p>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a asp-controller="ALeave" asp-action="AnnualLeaveReport" class="nav-link">
+														<i class="fas fa-coffee nav-icon"></i>
+														<p>Annual Leave</p>
+													</a>
+										</li>
+										<li class="nav-item">
+													<a asp-controller="ELeave" asp-action="EmergencyLeaveReport" class="nav-link">
+														<i class="fas fa-first-aid nav-icon"></i>
+														<p>Emergency Leave</p>
+													</a>
+										</li>
+										<li class="nav-item">
+													<a asp-controller="CTOLeave" asp-action="CTOLeaveReport" class="nav-link">
+														<i class="fas fa-user-tie nav-icon"></i>
+														<p>CTO Leave</p>
+													</a>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</li>
+						
+						@if (user != null && user.UserRole.Equals("Admin")){
+							<li class="nav-item">
+								<a href="#" class="nav-link">
+									<i class="nav-icon fas fa-cog"></i>
+									<p>
+										Configuration
+										<i class="right fas fa-angle-left"></i>
+									</p>
+								</a>
+								<ul class="nav nav-treeview">
+									<li class="nav-item">
+										<a asp-controller="Currency" asp-action="Index" class="nav-link">
+											<i class="fas fa-money-bill-alt nav-icon"></i>
+											<p>Currency</p>
+										</a>
+									</li>
+									<li class="nav-item">
+										<a asp-controller="CustomManageUser" asp-action="Index" class="nav-link">
+											<i class="fas fa-users nav-icon"></i>
+											<p>User</p>
+										</a>
+									</li>
+								</ul>
+							</li>
+						}
+						 *@
+						<li class="nav-item">
+							<form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
+								<button id="logout" type="submit" class="btn text-white"><i class="nav-icon fas fa-sign-out-alt"></i>  Logout</button>
+							</form>
+						</li>
+					</ul>
+				</nav>
+				<!-- /.sidebar-menu -->
+			</div>
+			<!-- /.sidebar -->
+		</aside>
+
+		<!-- Content Wrapper. Contains page content -->
+		<div class="content-wrapper">
+			<!-- Content Header (Page header) -->
+			<section class="content-header dark-mode">
+				<div class="container-fluid">
+					<div class="row mb-2">
+						@RenderSection("contentHeader",false)
+					</div>
+				</div><!-- /.container-fluid -->
+			</section>
+
+			<!-- Main content -->
+			<section class="content">
+
+				<!-- Default box -->
+				<div class="card" style="background-color:white!important;color:black!important;">
+					<div class="card-body">
+						@RenderBody()
+					</div>
+				</div>
+				<!-- /.card -->
+
+			</section>
+			<!-- /.content -->
+		</div>
+		<!-- /.content-wrapper -->
+
+		<footer class="main-footer dark-mode text-center no-print">
+			@*<div class="float-right d-none d-sm-block">
+				<b>Version</b> 3.2.0
+			</div>*@
+			&copy; @DateTime.Now.Year - <span class="text-danger">All rights reserved</span>. Developed by <a href="#"><strong>Waheedullah</strong> <em>Azizi</em></a> IT & Dev <span class="text-warning">Freelancing Co</span>.
+		</footer>
+
+		<!-- Control Sidebar -->
+		<aside class="control-sidebar control-sidebar-dark">
+			<!-- Control sidebar content goes here -->
+		</aside>
+		<!-- /.control-sidebar -->
+	</div>
+	<!-- ./wrapper -->
+	<!-- jQuery -->
+	<script src="../../plugins/jquery/jquery.min.js"></script>
+	<!-- Bootstrap 4 -->
+	<script src="../../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<!-- AdminLTE App -->
+	<script src="../../dist/js/adminlte.min.js"></script>
+	<script src="~/js/site.js" asp-append-version="true"></script>
+	<!-- AdminLTE for demo purposes -->
+	@*<script src="../../dist/js/demo.js"></script>*@
+	@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
